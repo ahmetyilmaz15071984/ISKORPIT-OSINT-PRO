@@ -3,7 +3,8 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'ISKORPIT_OSINT_PRO_Android_v1.zip'
+      - 'ISKORPIT_OSINT_PRO_Android_v1*.zip'
+      - '.github/workflows/android.yml'
 permissions:
   contents: read
 jobs:
@@ -12,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Extract Android project
-        run: unzip -q ISKORPIT_OSINT_PRO_Android_v1.zip
+        run: unzip -q 'ISKORPIT_OSINT_PRO_Android_v1(1).zip'
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
